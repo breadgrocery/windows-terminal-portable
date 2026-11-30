@@ -49,9 +49,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view latest *> $null
-          if ($LASTEXITCODE -eq 0) {
+          try {
             gh release delete latest --yes
+          } catch {
+            Write-Host "Release does not exist, skip."
           }
 
       # Publish to GitHub Releases
