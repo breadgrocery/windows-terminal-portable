@@ -44,10 +44,23 @@ jobs:
       - name: Build
         run: pnpm build
 
+      - name: Delete old release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          try {
+            gh release delete latest --yes
+          } catch {
+            Write-Host "Release does not exist, skip."
+          }
+          $global:LASTEXITCODE = 0
+
       # Publish to GitHub Releases
       - uses: softprops/action-gh-release@v3
         with:
-          tag_name: release
+          tag_name: latest
           body: Released on ${{ github.run_id }}
           prerelease: false
           make_latest: true
