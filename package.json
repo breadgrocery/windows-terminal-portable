@@ -6,12 +6,12 @@
     "build": "node ./scripts/build.mjs"
   },
   "devDependencies": {
+    "7zip-min": "^3.0.3",
     "@octokit/rest": "^22.0.1",
     "@types/fs-extra": "^11.0.4",
-    "@types/node": "^24.13.2",
-    "7zip-min": "^3.0.1",
-    "fs-extra": "^11.3.5"
+    "@types/node": "24.x",
+    "fs-extra": "^11.4.1"
   },
-  "packageManager": "pnpm@11.9.0",
+  "packageManager": "pnpm@9.15.9",
   "hash": "sha256:273d6f1502eca1b5bd95c43f5d4d7ec72cc503df340102f8659717e5bead3437,sha256:7c74e03b20a75b59715847439d046a6214b1863ee79b187872980f139bb4a05f,sha256:89cb2deccad968e5569eb039baca51a27add52d90e71a37d4f60de19265380d5,sha256:7764f861805376af2812dd78c84fadc16b714cf3f346baed9b597bfda8484403"
 }

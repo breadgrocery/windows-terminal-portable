@@ -44,10 +44,20 @@ jobs:
       - name: Build
         run: pnpm build
 
+      - name: Delete old release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view latest *> $null
+          if ($LASTEXITCODE -eq 0) {
+            gh release delete latest --yes
+          }
+
       # Publish to GitHub Releases
       - uses: softprops/action-gh-release@v3
         with:
-          tag_name: release
+          tag_name: latest
           body: Released on ${{ github.run_id }}
           prerelease: false
           make_latest: true
